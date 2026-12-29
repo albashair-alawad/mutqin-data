@@ -650,7 +650,7 @@ const form=(id,done)=>{const F=$(id),ok=$(id+'-ok');
   for(const el of [...F.querySelectorAll('input[id],select,textarea,fieldset')]){const m=el===fs?(pick.length?'':'اختر واحدًا على الأقل'):bad(el);err(el,m);if(m&&!first)first=el===fs?fs.querySelector('input'):el}
   if(first){first.focus();return}
   const btn=F.querySelector('button.btn'),sj='متقن داتا: '+done.replace('اكتمل ',''),data=FKEY?{access_key:FKEY,subject:sj,from_name:'متقن داتا'}:{_subject:sj,_template:'table',_captcha:'false'};let st=F.querySelector('.snd');if(!st){st=document.createElement('p');st.className='snd';st.setAttribute('role','status');F.append(st)}
-  for(const el of [...F.querySelectorAll('input[id]:not([type=checkbox]),select,textarea,fieldset')])el===fs?data[fs.dataset.n]=pick.join('، '):el.value.trim()&&(data[el.name]=el.value.trim());
+  for(const el of [...F.querySelectorAll('input[id]:not([type=checkbox]),select,textarea,fieldset')])el===fs?data[fs.dataset.n]=pick.join('، '):el.value.trim()&&(data[el.name]=(el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value).trim());
   btn.disabled=true;st.textContent='يُرسل الطلب…';
   try{if(!FORM)throw 0;const r=await fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}),j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0}catch(x){btn.disabled=false;st.innerHTML='تعذّر الإرسال، ولم يصلنا طلبك. حاول مرة أخرى، أو اتصل بنا: <a href="tel:+966548416461" dir="ltr">0548416461</a>';return}
   btn.disabled=false;st.textContent='';
