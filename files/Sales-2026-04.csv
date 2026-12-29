@@ -1,0 +1,5 @@
+﻿OrderID,OrderDate,City,ProductID,Quantity,UnitPrice
+1025,2026-04-02,الرياض,P02,2,80
+1026,2026-04-07,جدة,P04,3,110
+1027,2026-04-12,الدمام,P05,8,45
+Total,,,,13,

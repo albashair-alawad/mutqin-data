@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mutqin.albashairalawad.com/sitemap.xml
